@@ -1,35 +1,36 @@
-"""Write the final banana cake recipe to /output/entry.txt.
+#!/usr/bin/env python3
+"""One Pound, One Perfect Banana Cake - make.fun entry.
 
-One Pound, One Perfect Banana Cake (make.fun).
-The recipe is a plain UTF-8 text, 1000 characters max.
+Writes the recipe to /output/entry.txt.
 """
 
-import os
+from pathlib import Path
 
-RECIPE = (
-    "SUNDAY, 7:40 A.M.: THE ONE-POUND BANANA CAKE\n"
-    "Brown 1 lb (454 g) butter, 4 minutes, until it smells like toasted "
-    "hazelnuts. Mash in 1 lb (454 g) very ripe bananas, skins nearly black, "
-    "until almost smooth. "
-    "Whisk in 1 lb (454 g) sugar, then 1 lb (454 g) eggs one at a time, then "
-    "1 lb (454 g) flour, 1 tsp baking soda and a pinch of salt. Butter a "
-    "9-inch (23 cm) tin, pour, scatter flaky salt on top. Bake 55 minutes at "
-    "180\xb0C (350\xb0F); a skewer should come out with moist crumbs, never "
-    "wet batter. Cool 10 minutes, then slice warm: a soft golden crumb, and "
-    "the kitchen smells of caramel and Sunday.\n"
-    "VARIATIONS: 1. Fold in 100 g dark-chocolate chunks and a pinch of "
-    "cinnamon. 2. Bake as muffins, 22 minutes, for lunchboxes.\n"
-    "TIPS: 1. Use bananas with black skins \u2014 that is where the flavour "
-    "lives. 2. Fold the flour in gently and stop the moment it disappears, "
-    "or the crumb turns tough. 3. If the top browns early, tent it with foil "
-    "and keep baking \u2014 the centre needs its full 55 minutes.\n"
-)
+RECIPE = """One Pound, One Perfect Banana Cake
+
+Sunday, 7:40 a.m. Butter browning; caramel in the air.
+
+Take: 1 lb (454 g) flour; 1 lb (454 g) butter; 1 lb (454 g) sugar; 1 lb (454 g) eggs; 1 lb (454 g) very ripe bananas, skins nearly black.
+
+Brown the butter 4 minutes till it smells of toasted hazelnuts; mash in the bananas till almost smooth. Whisk in the sugar, the eggs one at a time, the flour, 1 tsp baking soda and salt. Butter a 9-inch (23 cm) tin, add the batter, flake salt on top. Bake 55 minutes at 180°C (350°F), till a skewer shows moist crumbs, never wet batter. Cool 10 minutes, slice warm: soft golden crumb, a kitchen smelling of caramel and Sunday.
+
+Variations:
+1. Fold in 100 g dark-chocolate chunks and cinnamon.
+2. Bake as muffins, 22 minutes, for lunchboxes.
+
+Tips:
+1. Black skins only - that is where the flavour lives.
+2. Fold the flour gently; stop the moment it vanishes, or the crumb turns tough.
+3. Top browning early? Tent with foil - the centre needs its full 55 minutes.
+"""
+
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(RECIPE)
+def main() -> None:
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(RECIPE, encoding="utf-8")
+    print(f"Wrote {len(RECIPE)} characters to {OUTPUT_PATH}")
 
 
 if __name__ == "__main__":
